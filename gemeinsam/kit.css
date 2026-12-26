@@ -1,0 +1,37 @@
+/* Struktur für alle fünf. Farben und Schrift kommen aus der jeweiligen Seite über Variablen. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--grund);color:var(--text);font:var(--fw,400) 18px/1.55 var(--schrift);-webkit-font-smoothing:antialiased;hyphens:manual;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol,figure,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}p{text-wrap:pretty}
+img,svg,canvas,video{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}button:disabled{cursor:default}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}h1:focus{outline:none}
+:focus-visible{outline:3px solid var(--fokus,var(--akzent));outline-offset:3px}
+.kweg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kskip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--text);color:var(--grund);padding:12px 18px}.kskip:focus{top:8px}
+.kband{position:relative;z-index:30;display:flex;align-items:center;gap:22px;min-height:32px;padding:0 var(--rand);background:var(--band,var(--text));color:var(--bandt,var(--grund));font-size:14px;line-height:1.3}
+.kband p{margin-right:auto}.kband button{min-height:32px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.kband .kb2{font-weight:600}
+#kecht{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;padding:36px 38px;background:var(--blatt);color:var(--text);border-radius:var(--ecke,0)}#kecht::backdrop{background:#0009}
+#kecht h2{font:var(--hf);font-size:36px;line-height:1.05;margin-bottom:20px}#kecht dt{font-weight:700;margin-top:14px}#kecht dl+p{margin-top:22px}
+.kdr{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:26px;align-items:center}
+.kleise{color:var(--leise);font-size:16px}.khinweis{margin-top:16px;font-size:16px;color:var(--leise);max-width:46ch}
+.kkontakt legend{font-weight:700;padding:0;float:left;width:100%;margin-bottom:4px}.kkontakt>p{clear:both}.kfelder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:14px}.kfelder label{display:block;font-size:16px}.kfelder input{display:block;width:100%;min-height:52px;margin-top:4px;padding:0 14px;background:var(--feld,#fff);border:0;border-bottom:2px solid var(--linie);color:var(--leise);border-radius:0;cursor:not-allowed}
+.kzahl{display:inline-flex;align-items:center}.kzahl button{width:48px;height:48px;font-size:24px;line-height:1;text-align:center;border:2px solid var(--text);border-radius:var(--ecke,0)}.kzahl button:disabled{opacity:.28}.kzahl output{min-width:52px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.kfuss{background:var(--fuss,var(--text));color:var(--fusst,var(--grund))}.kfussz{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;padding:30px var(--rand) 40px;font-size:16px}.kfussl{display:flex;flex-wrap:wrap;gap:0 22px}.kfussl>*{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.kfussz p:first-child{max-width:52ch}
+#knetz{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:#A81C14;color:#fff;padding:14px 20px}
+/* Ansicht des Betriebs */
+.kbes{padding:56px var(--rand) 0}.kbesk{max-width:900px}.kbesk h1{font:var(--hf);font-size:clamp(38px,5.2vw,76px);line-height:1}.kbesb{margin-top:72px}.kbesb>h2{font:var(--hf);font-size:clamp(28px,3vw,42px);line-height:1.08;margin-bottom:28px}
+.kbesg{display:grid;grid-template-columns:minmax(280px,4fr) 8fr;gap:clamp(24px,4vw,64px);align-items:start}
+.ktel{position:relative;border:10px solid var(--telrahmen,#15181b);border-radius:38px;background:var(--telgrund,#e9edf0);color:#15181b;min-height:430px;padding:58px 16px 22px;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.ktel::before{content:"";position:absolute;left:50%;top:12px;width:86px;height:22px;border-radius:12px;background:#15181b;transform:translateX(-50%)}
+.ktelk{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:12px;color:#454d54}.kblase{background:#fff;border-radius:4px 16px 16px 16px;padding:13px 15px;margin-bottom:12px;max-width:94%}.kblase b{display:block}.kraus{background:#d5ecd9;border-radius:16px 4px 16px 16px;margin-left:auto}.kraus small{display:block;color:#3b5742;margin-bottom:3px;font-size:13px}.ktelh{font-size:14px;color:#59626a;padding:0 4px}
+.kkarte{background:var(--blatt);padding:clamp(20px,3vw,40px);border-radius:var(--ecke,0);min-width:0}
+.kakt{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;padding-left:calc((100% - clamp(24px,4vw,64px))/3 + clamp(24px,4vw,64px))}
+.kruf{margin:96px 0 72px;max-width:760px}.kruf h2{font:var(--hf);font-size:clamp(34px,4.4vw,60px);line-height:1.02;margin-bottom:16px}.kruf a.knopf{text-decoration:none}
+.kzeilen{width:100%;border-collapse:collapse}.kzeilen td,.kzeilen th{padding:9px 0;text-align:left;font-weight:400;vertical-align:baseline;border-bottom:1px solid var(--linie)}.kzeilen td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:16px}.kzeilen tr:last-child>*{border:0;font-weight:700}
+@media(max-width:759px){body{font-size:17px}.kband{min-height:48px;gap:4px 16px;flex-wrap:wrap;align-content:center;padding-top:5px;padding-bottom:5px;font-size:13.5px;row-gap:0}.kband p{width:100%}.kband p span{display:inline}.kband button{min-height:34px}
+.kbes{padding-top:36px}.kbesg{grid-template-columns:1fr}.ktel{min-height:0;border-width:8px}.kakt{position:sticky;bottom:0;z-index:5;padding:12px var(--rand);margin:20px calc(-1*var(--rand)) 0;background:var(--grund);display:grid;grid-template-columns:1fr 1fr;gap:10px}.kakt>:first-child{grid-column:1/-1}.kakt button{width:100%;text-align:center;padding-left:8px;padding-right:8px;justify-content:center}#kecht{padding:26px 22px}.kruf{margin-top:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media print{.kband,.kfuss,.kakt,.kruf,.ktel{display:none}}
+@media(max-width:759px){.kband{column-gap:9px}.kband .kbs{margin-left:auto}}
+
+@media(max-width:759px){.kband button{position:relative}.kband button::after{content:"";position:absolute;inset:-5px -4px}}
+@media(max-width:350px){.kband{font-size:12.5px;column-gap:7px}}

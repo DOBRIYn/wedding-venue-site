@@ -1,0 +1,31 @@
+// Russische Fassung: ?ru in der Adresse. Der deutsche Code bleibt, wie er ist; übersetzt wird jeder fertige Text.
+// 'Text': 'Перевод'. {} = beliebig, {#} = Zahl. Rechts: {1} übersetzt, {1|день|дня|дней} Mehrzahl, {1:aus} Fall aus K.FALL, {1!} unverändert
+(function () {
+  const Q = new URLSearchParams(location.search); K.RU = Q.has('ru'); K.WB = {}; K.FALL = {}; K.offen = new Set(); if (!K.RU) { K.ru = () => {}; return }
+  document.documentElement.lang = 'ru';
+  K.eur = n => Math.round(n).toLocaleString('ru-RU') + '\u00a0€'; K.num = (n, d = 1) => n.toLocaleString('ru-RU', { maximumFractionDigits: d });
+  K.WT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']; K.WTL = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+  K.MO = ['янв.', 'февр.', 'марта', 'апр.', 'мая', 'июня', 'июля', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.']; K.MOL = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  K.kurz = d => `${K.WT[d.getDay()]}, ${d.getDate()}\u00a0${K.MO[d.getMonth()]}`; K.lang = d => `${K.WTL[d.getDay()]}, ${d.getDate()}\u00a0${K.MOL[d.getMonth()]}`; K.jahr = d => `${K.lang(d)} ${d.getFullYear()}`;
+  const regeln = [], fertig = new Map(), latein = /[A-Za-zÄÖÜäöüß]{2}/, NAME = /Nachtabteil|Studio Ansatz|Daniel Pohorilyi|kunde@example\.org/g;
+  K.ru = w => { for (const k in w) if (/\{#?\}/.test(k)) regeln.push([new RegExp('^' + k.split(/(\{#?\})/).map(t => t === '{}' ? '(.+?)' : t === '{#}' ? '([\\d.,\\s]*\\d)' : t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('') + '$'), w[k], k.length]); else K.WB[k] = w[k]; regeln.sort((a, b) => b[2] - a[2]) }; // das Genaueste zuerst
+  const mehrzahl = (n, a, b, c) => { n = Math.abs(parseFloat(String(n).replace(/\s/g, '').replace(',', '.'))); if (n % 1) return b; const z = n % 100, e = n % 10; return z > 10 && z < 20 ? c : e === 1 ? a : e > 1 && e < 5 ? b : c };
+  K.mehrzahl = mehrzahl;
+  const klein = s => /^[А-ЯЁ](?![А-ЯЁ])/.test(s) && !(K.EIGEN || /$^/).test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+  function such(s) {
+    if (s in K.WB) return K.WB[s]; if (!latein.test(s.replace(NAME, ''))) return s;
+    for (const [r, z] of regeln) { const m = r.exec(s); if (!m) continue; const t = z.replace(/\{(\d)([^}]*)\}/g, (_, i, x) => { const g = m[i]; if (!x) return such(g) ?? (K.offen.add(g), g); if (x === '!') return g; if (x === ',') return klein(such(g) ?? g); if (x[0] === ':') return (K.FALL[x.slice(1)] || {})[g] ?? (K.offen.add(x + ' ' + g), g); const [, a, b, c] = x.split('|'); return g + '\u00a0' + mehrzahl(g, a, b, c) }); return t.replace(/([а-я])\.\.(?!\.)/g, '$1.') }
+    for (const t of [', ', ' → ', '; ', '. ']) if (s.includes(t)) { const l = s.split(t).map(such); if (l.every(x => x != null)) return l.map((x, i) => i && t !== '. ' ? klein(x) : x).join(t) }
+    return null
+  }
+  K.tr = s => { if (!s) return s; if (fertig.has(s)) return fertig.get(s); const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), k = m[2].replace(/[ \n\t]+/g, ' '); let r = k && such(k); if (r == null) { K.offen.add(k); r = m[2] } r = m[1] + r + m[3]; if (fertig.size > 6000) fertig.clear(); fertig.set(s, r); return r };
+  K.setzeUm = w => { const g = document.createTreeWalker(w, 5); let n = g.currentNode; do { if (n.nodeType === 3) { if (!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentNode && n.parentNode.nodeName) && n.nodeValue.trim()) { const t = K.tr(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t } } else if (n.attributes) for (const a of ['aria-label', 'alt', 'aria-valuetext', 'value']) { const v = n.getAttribute(a); if (v && !(a === 'value' && !n.readOnly)) { const t = K.tr(v); if (t !== v) n.setAttribute(a, t) } } } while (n = g.nextNode()) };
+  K.ru({
+    'Konzeptprojekt.': 'Учебный концепт.', 'Diese Firma gibt es nicht.': 'Такой фирмы нет.', 'Was ist hier echt?': 'Что настоящее?', 'Beispiel ansehen': 'Показать пример', 'Zum Inhalt': 'К содержанию', 'Deutsch': 'Deutsch',
+    'Die Firma': 'Фирма', '{} ist erfunden. Es gibt keinen Betrieb, keine Kunden und keine Bewertungen.': '{1!} придумана. Нет ни самой фирмы, ни клиентов, ни отзывов.', 'Die Bilder': 'Картинки', 'Illustrationen, am Rechner gebaut.': 'Иллюстрации, сделаны на компьютере.', 'Die Preise': 'Цены', 'Beispielpreise. Die Rechnung dahinter funktioniert wirklich.': 'Для примера. А вот расчёт за ними работает по-настоящему.', 'Das Formular': 'Форма', 'Verschickt nichts. Bitte trotzdem nichts Echtes eingeben, die Felder sind gesperrt.': 'Ничего не отправляет. Поля заблокированы, настоящие данные вводить не нужно.', 'Was kostet extra?': 'Что стоит отдельно?', 'Entworfen und programmiert von': 'Придумал и запрограммировал', 'Schließen': 'Закрыть', '.': '.',
+    'Keine Verbindung. Ihre Auswahl bleibt erhalten.': 'Нет связи. Ваш выбор сохранится.', 'Keine Verbindung. Deine Auswahl bleibt erhalten.': 'Нет связи. Твой выбор сохранится.', 'Antwort an den Kunden wird angezeigt.': 'Показан ответ клиенту.',
+    'Kontakt': 'Контакты', 'In der Demo ausgefüllt. Bitte nichts Echtes eingeben.': 'В демо уже заполнено. Настоящие данные не нужны.', 'Name': 'Имя', 'E-Mail': 'Почта', 'Telefon': 'Телефон', 'Familie Beispiel': 'Семья Примеровых', 'Kundin Beispiel': 'Анна Примерова', 'Konzept: Diese Firma gibt es nicht, es wird nichts verschickt.': 'Это концепт: такой фирмы нет, ничего никуда не отправляется.',
+    '{}: weniger': '{1}: меньше', '{}: mehr': '{1}: больше', '{} ist ein Konzept von': '{1!} – концепт, автор', '. Firma, Preise und Termine sind erfunden.': '. Фирма, цены и даты придуманы.', 'Impressum': 'Impressum', 'Datenschutz': 'Конфиденциальность',
+    'So kommt die Anfrage beim Betrieb an': 'Так заявка приходит в фирму', 'Nachricht auf dem Telefon des Betriebs': 'Сообщение на телефоне фирмы', 'gerade eben': 'только что', 'Antwort an den Kunden': 'Ответ клиенту', 'Unten antworten, dann sehen Sie hier, was der Kunde bekommt.': 'Ответьте кнопкой внизу, и здесь появится то, что увидит клиент.', 'Aktionen des Betriebs': 'Действия фирмы', 'So etwas für Ihren Betrieb?': 'Хотите такое для своей фирмы?', 'Zum Portfolio': 'К портфолио', 'Nochmal von vorn': 'Начать сначала', 'Hauptmenü': 'Главное меню', 'Diese Konzeptseite rechnet im Browser. Bitte JavaScript einschalten.': 'Эта страница считает прямо в браузере. Включите, пожалуйста, JavaScript.'
+  });
+})();

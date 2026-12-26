@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Hof Wetterleuchten: Heiraten auf der Wiese</title>
+<meta name="description" content="Konzeptseite für einen Hochzeitshof. Geheiratet wird auf der Wiese, bei Regen in der Scheune. Mit freien Tagen, Sitzplan und Preisrechner.">
+<meta name="theme-color" content="#E3E8ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233A4356'/%3E%3Cpath d='M5 15L16 6l11 9v12H5z' fill='%232A211C'/%3E%3Cpath d='M11 17h10v10H11z' fill='%23FFD69A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="gemeinsam/kit.css"><link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="kopf"><a class="marke" href="#/" data-a="seite" data-s="/">Hof Wetterleuchten</a><nav aria-label="Hauptmenü"><button data-a="seite" data-s="/regen">Regenplan</button><button data-a="seite" data-s="/termin">Datum prüfen</button></nav></header>
+<section id="szene" hidden aria-label="Wiese und Scheune">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="medien/sonne_hoch.webp"><img id="sonne" src="medien/sonne.webp" width="1920" height="1200" alt="Wiese mit Stuhlreihen und einem Bogen aus Holz, dahinter Bäume"></picture>
+  <img id="drin" alt="" hidden><video id="film" muted playsinline preload="none"></video><video id="kreis" muted playsinline loop preload="none"></video><video id="zurueck" muted playsinline preload="none"></video>
+  <i id="wolke"></i><i id="blitz"></i>
+  <div id="oben"></div><div id="unten"></div>
+</section>
+<div id="app"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="schnitt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency=".05" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></svg>
+<noscript><p style="padding:40px">Diese Konzeptseite rechnet im Browser. Bitte JavaScript einschalten.</p></noscript>
+<script src="gemeinsam/kit.js"></script><script src="daten.js"></script><script src="rechnen.js"></script><script src="szene.js"></script><script src="seiten.js"></script>
+</body>
+</html>
